@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AH Media - Subdomain Manager (Manus & Lovable)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .platform-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .platform-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .platform-btn.active {
+            background: white;
+            color: #667eea;
+            border-color: white;
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .platform-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .platform-manus {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .platform-lovable {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+            flex: 0.5;
+        }
+
+        .btn-danger:hover {
+            background: #ff5252;
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            font-size: 0.9em;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .alert.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+
+        .subdomain-item {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .subdomain-info {
+            flex: 1;
+        }
+
+        .subdomain-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .subdomain-url {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.95em;
+            word-break: break-all;
+        }
+
+        .subdomain-url:hover {
+            text-decoration: underline;
+        }
+
+        .subdomain-target {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .subdomain-date {
+            color: #ccc;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .subdomain-actions {
+            display: flex;
+            gap: 10px;
+            margin-left: 15px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status-live {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .copy-feedback {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .copy-feedback.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .platform-toggle {
+                flex-direction: column;
+            }
+
+            .subdomain-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .subdomain-actions {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+            }
+
+            .subdomain-actions button {
+                flex: 1;
+            }
+        }
+
+        .status-banner {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .history-section {
+            margin-top: 30px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .platform-section {
+            display: none;
+        }
+
+        .platform-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 AH Media Subdomain Manager</h1>
+            <p>Create subdomains for Manus & Lovable sites</p>
+        </header>
+
+        <!-- Platform Toggle -->
+        <div class="platform-toggle">
+            <button class="platform-btn active" onclick="switchPlatform('manus')">
+                🚀 Manus
+            </button>
+            <button class="platform-btn" onclick="switchPlatform('lovable')">
+                💜 Lovable
+            </button>
+        </div>
+
+        <!-- MANUS SECTION -->
+        <div id="manus-section" class="platform-section active">
+            <div class="main-grid">
+                <!-- Status Card -->
+                <div class="card">
+                    <h2>✅ Status <span class="platform-indicator platform-manus">Manus</span></h2>
+                    <div class="status-banner">
+                        ✓ Ready to Go!
+                    </div>
+                    <p style="color: #666; line-height: 1.8;">
+                        This dashboard is fully configured and ready to use. Just enter a subdomain name and Manus site URL, then click "Create Subdomain". Your credentials are secure and ready.
+                    </p>
+                    <div style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 6px;">
+                        <p style="color: #666; font-size: 0.95em;"><strong>💡 Pro Tip</strong></p>
+                        <ul style="color: #666; margin-left: 20px; margin-top: 10px; line-height: 1.8; font-size: 0.95em;">
+                            <li>Subdomain name only (no dots)</li>
+                            <li>e.g., "jane" not "jane.ahmedia.co"</li>
+                            <li>DNS propagates in 2-5 minutes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Create Subdomain Card -->
+                <div class="card">
+                    <h2>➕ Create New Subdomain <span class="platform-indicator platform-manus">Manus</span></h2>
+                    
+                    <div id="manusCreateAlert"></div>
+
+                    <div class="form-group">
+                        <label for="manusSubdomainName">Subdomain Name</label>
+                        <input type="text" id="manusSubdomainName" placeholder="e.g., jane, acme-corp">
+                        <small style="color: #999; margin-top: 5px; display: block;">Lowercase letters, numbers, and hyphens only (no dots)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manusUrl">Manus Site URL</label>
+                        <input type="text" id="manusUrl" placeholder="e.g., janecocktail-brgtmemc.manus.space">
+                        <small style="color: #999; margin-top: 5px; display: block;">Full URL or just the domain</small>
+                    </div>
+
+                    <button class="btn-primary" onclick="createSubdomain('manus')" style="width: 100%;">
+                        🚀 Create Subdomain
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Card -->
+            <div class="card history-section">
+                <h2>📋 Manus Subdomain History</h2>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterSubdomains('manus', 'all')">All</button>
+                    <button class="filter-btn" onclick="filterSubdomains('manus', 'live')">Live</button>
+                    <button class="filter-btn" onclick="filterSubdomains('manus', 'pending')">Pending</button>
+                </div>
+
+                <div id="manusSubdomainList"></div>
+            </div>
+        </div>
+
+        <!-- LOVABLE SECTION -->
+        <div id="lovable-section" class="platform-section">
+            <div class="main-grid">
+                <!-- Status Card -->
+                <div class="card">
+                    <h2>✅ Status <span class="platform-indicator platform-lovable">Lovable</span></h2>
+                    <div class="status-banner">
+                        ✓ Ready to Go!
+                    </div>
+                    <p style="color: #666; line-height: 1.8;">
+                        This dashboard is fully configured and ready to use. Just enter a subdomain name and Lovable site URL, then click "Create Subdomain". Your credentials are secure and ready.
+                    </p>
+                    <div style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 6px;">
+                        <p style="color: #666; font-size: 0.95em;"><strong>💡 Pro Tip</strong></p>
+                        <ul style="color: #666; margin-left: 20px; margin-top: 10px; line-height: 1.8; font-size: 0.95em;">
+                            <li>Subdomain name only (no dots)</li>
+                            <li>e.g., "armor" not "armor.ahmedia.co"</li>
+                            <li>DNS propagates in 2-5 minutes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Create Subdomain Card -->
+                <div class="card">
+                    <h2>➕ Create New Subdomain <span class="platform-indicator platform-lovable">Lovable</span></h2>
+                    
+                    <div id="lovableCreateAlert"></div>
+
+                    <div class="form-group">
+                        <label for="lovableSubdomainName">Subdomain Name</label>
+                        <input type="text" id="lovableSubdomainName" placeholder="e.g., armor, client-site">
+                        <small style="color: #999; margin-top: 5px; display: block;">Lowercase letters, numbers, and hyphens only (no dots)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lovableUrl">Lovable Site URL</label>
+                        <input type="text" id="lovableUrl" placeholder="e.g., armor-house.lovable.app">
+                        <small style="color: #999; margin-top: 5px; display: block;">Full URL or just the domain</small>
+                    </div>
+
+                    <button class="btn-primary" onclick="createSubdomain('lovable')" style="width: 100%;">
+                        💜 Create Subdomain
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Card -->
+            <div class="card history-section">
+                <h2>📋 Lovable Subdomain History</h2>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterSubdomains('lovable', 'all')">All</button>
+                    <button class="filter-btn" onclick="filterSubdomains('lovable', 'live')">Live</button>
+                    <button class="filter-btn" onclick="filterSubdomains('lovable', 'pending')">Pending</button>
+                </div>
+
+                <div id="lovableSubdomainList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copy-feedback" id="copyFeedback">✓ Copied to clipboard!</div>
+
+    <script>
+        const STORAGE_KEY = 'ah-media-subdomains';
+        const DOMAIN = 'ahmedia.co';
+        const API_URL = 'http://localhost:3000/api';
+        let currentFilter = { manus: 'all', lovable: 'all' };
+        let currentPlatform = 'manus';
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSubdomains('manus');
+            loadSubdomains('lovable');
+        });
+
+        // Switch platform
+        function switchPlatform(platform) {
+            currentPlatform = platform;
+            
+            // Update buttons
+            document.querySelectorAll('.platform-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update sections
+            document.querySelectorAll('.platform-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${platform}-section`).classList.add('active');
+        }
+
+        // Create subdomain
+        async function createSubdomain(platform) {
+            const subdomainName = document.getElementById(`${platform}SubdomainName`).value.trim().toLowerCase();
+            const siteUrl = document.getElementById(`${platform}Url`).value.trim();
+
+            // Validation
+            if (!subdomainName) {
+                showAlert(`${platform}CreateAlert`, 'Please enter a subdomain name', 'error');
+                return;
+            }
+
+            if (!siteUrl) {
+                showAlert(`${platform}CreateAlert`, `Please enter a ${platform === 'manus' ? 'Manus' : 'Lovable'} site URL`, 'error');
+                return;
+            }
+
+            // Validate subdomain format
+            if (!/^[a-z0-9-]+$/.test(subdomainName)) {
+                showAlert(`${platform}CreateAlert`, 'Subdomain must contain only lowercase letters, numbers, and hyphens', 'error');
+                return;
+            }
+
+            if (subdomainName.startsWith('-') || subdomainName.endsWith('-')) {
+                showAlert(`${platform}CreateAlert`, 'Subdomain cannot start or end with a hyphen', 'error');
+                return;
+            }
+
+            if (subdomainName.length < 3 || subdomainName.length > 63) {
+                showAlert(`${platform}CreateAlert`, 'Subdomain must be between 3 and 63 characters', 'error');
+                return;
+            }
+
+            // Extract domain from URL
+            let extractedUrl = siteUrl;
+            if (siteUrl.includes('://')) {
+                extractedUrl = siteUrl.split('://')[1];
+            }
+            if (extractedUrl.endsWith('/')) {
+                extractedUrl = extractedUrl.slice(0, -1);
+            }
+
+            // Validate URL
+            const expectedDomain = platform === 'manus' ? '.manus.space' : '.lovable.app';
+            if (!extractedUrl.includes(expectedDomain)) {
+                showAlert(`${platform}CreateAlert`, `URL must be a ${platform === 'manus' ? 'Manus' : 'Lovable'} site (${expectedDomain})`, 'error');
+                return;
+            }
+
+            // Check if subdomain already exists
+            const subdomains = getSubdomains(platform);
+            if (subdomains.find(s => s.name === subdomainName)) {
+                showAlert(`${platform}CreateAlert`, 'This subdomain already exists', 'error');
+                return;
+            }
+
+            // Show loading state
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="loading"></span> Creating...';
+            button.disabled = true;
+
+            try {
+                // Make API request to backend
+                const response = await fetch(`${API_URL}/create-subdomain`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        subdomain: subdomainName,
+                        target: extractedUrl
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Add to history
+                    const subdomain = {
+                        id: Date.now(),
+                        name: subdomainName,
+                        target: extractedUrl,
+                        createdAt: new Date().toLocaleString(),
+                        status: 'pending'
+                    };
+
+                    addSubdomain(platform, subdomain);
+                    showAlert(`${platform}CreateAlert`, `✓ Subdomain created! Visit https://${subdomainName}.${DOMAIN} in 2-5 minutes`, 'success');
+                    
+                    // Clear form
+                    document.getElementById(`${platform}SubdomainName`).value = '';
+                    document.getElementById(`${platform}Url`).value = '';
+                } else {
+                    showAlert(`${platform}CreateAlert`, `Error: ${data.error || 'Failed to create subdomain'}`, 'error');
+                }
+            } catch (error) {
+                showAlert(`${platform}CreateAlert`, `Error: ${error.message}`, 'error');
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        // Add subdomain to history
+        function addSubdomain(platform, subdomain) {
+            const allData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            if (!allData[platform]) allData[platform] = [];
+            allData[platform].unshift(subdomain);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(allData));
+            loadSubdomains(platform);
+        }
+
+        // Get all subdomains for a platform
+        function getSubdomains(platform) {
+            const allData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            return allData[platform] || [];
+        }
+
+        // Load and display subdomains
+        function loadSubdomains(platform) {
+            const subdomains = getSubdomains(platform);
+            const list = document.getElementById(`${platform}SubdomainList`);
+
+            if (subdomains.length === 0) {
+                list.innerHTML = '<div class="empty-state"><p>No subdomains created yet</p></div>';
+                return;
+            }
+
+            const filtered = subdomains.filter(s => {
+                if (currentFilter[platform] === 'all') return true;
+                return s.status === currentFilter[platform];
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<div class="empty-state"><p>No subdomains with this status</p></div>';
+                return;
+            }
+
+            list.innerHTML = filtered.map(subdomain => `
+                <div class="subdomain-item">
+                    <div class="subdomain-info">
+                        <div class="subdomain-name">
+                            ${subdomain.name}.${DOMAIN}
+                            <span class="status-badge status-${subdomain.status}">${subdomain.status === 'live' ? '✓ Live' : '⏳ Pending'}</span>
+                        </div>
+                        <a href="https://${subdomain.name}.${DOMAIN}" target="_blank" class="subdomain-url">
+                            https://${subdomain.name}.${DOMAIN}
+                        </a>
+                        <div class="subdomain-target">→ ${subdomain.target}</div>
+                        <div class="subdomain-date">Created: ${subdomain.createdAt}</div>
+                    </div>
+                    <div class="subdomain-actions">
+                        <button class="btn-secondary btn-small" onclick="copyToClipboard('https://${subdomain.name}.${DOMAIN}')">📋 Copy</button>
+                        <button class="btn-secondary btn-small" onclick="markLive('${platform}', ${subdomain.id})">✓ Mark Live</button>
+                        <button class="btn-danger btn-small" onclick="deleteSubdomain('${platform}', ${subdomain.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter subdomains
+        function filterSubdomains(platform, filter) {
+            currentFilter[platform] = filter;
+            
+            // Update active button
+            event.target.parentElement.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            loadSubdomains(platform);
+        }
+
+        // Mark subdomain as live
+        function markLive(platform, id) {
+            const allData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            const subdomain = allData[platform].find(s => s.id === id);
+            if (subdomain) {
+                subdomain.status = 'live';
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(allData));
+                loadSubdomains(platform);
+            }
+        }
+
+        // Delete subdomain from history
+        function deleteSubdomain(platform, id) {
+            if (confirm('Remove this from history? (The subdomain will still exist on GoDaddy)')) {
+                let allData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                allData[platform] = allData[platform].filter(s => s.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(allData));
+                loadSubdomains(platform);
+            }
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const feedback = document.getElementById('copyFeedback');
+                feedback.classList.add('show');
+                setTimeout(() => {
+                    feedback.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        // Show alert
+        function showAlert(elementId, message, type) {
+            const alert = document.getElementById(elementId);
+            alert.textContent = message;
+            alert.className = `alert ${type}`;
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    alert.className = 'alert';
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>

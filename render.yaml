@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ah-media-subdomains
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GODADDY_KEY
+        value: 9EXf54jTZYU_LkPh5Szqt2wT6QYNuzR4xP
+      - key: GODADDY_SECRET
+        value: AygY6XuCKHNx4xmH66n53c
+      - key: DASHBOARD_PASSWORD
+        value: ahmedia2024

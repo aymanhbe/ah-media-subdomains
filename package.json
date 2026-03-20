@@ -1,0 +1,26 @@
+{
+  "name": "ah-media-subdomain-manager",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AH Media Subdomain Manager - Automated subdomain creation for Manus and Lovable sites",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "subdomain",
+    "godaddy",
+    "manus",
+    "lovable",
+    "dns"
+  ],
+  "author": "AH Media",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "node-fetch": "^3.3.0",
+    "cookie-parser": "^1.4.6"
+  }
+}
